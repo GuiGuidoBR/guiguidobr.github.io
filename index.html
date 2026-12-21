@@ -42,6 +42,29 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fala .miudo{font-size:15px;color:#4E524B}
 .fala a{display:inline-block;margin-top:16px;background:var(--verde);color:#fff;font-weight:700;text-decoration:none;padding:12px 18px}
 .fala a:hover{background:#07482f}
+.fala .mais{margin-top:16px;background:var(--amarelo);color:var(--tinta);border:0;font:700 18px/27px var(--texto);padding:12px 18px;cursor:pointer}
+.fala a+.mais{margin-left:8px}
+.fala .mais:hover{background:#F0B000}
+.fala .dado b{font:900 34px/1 var(--titulo);color:var(--verde);white-space:nowrap;margin-right:4px}
+.telas{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--noite);color:#F1F2EC;overflow:hidden;overscroll-behavior:contain;touch-action:pan-x pinch-zoom}
+.telas[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.telas .topo{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 16px 14px 4vw}
+.telas h2{font-size:clamp(34px,4vw,56px)}
+.telas button{background:var(--placa);color:var(--tinta);border:0;font:700 17px/20px var(--texto);padding:13px 18px;cursor:pointer}
+.telas button:hover{background:var(--amarelo)}
+.telas button:disabled{opacity:.35;cursor:default;background:var(--placa)}
+.faixa{position:relative;display:flex;gap:28px;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 4vw}
+.faixa::-webkit-scrollbar{display:none}
+/* --r é a proporção da foto: a largura fica certa antes de ela carregar */
+.faixa figure{--l:min(82vw,calc((100vh - 230px)*var(--r)));flex:none;width:var(--l);margin:0;scroll-snap-align:center;scroll-snap-stop:always;overflow-x:hidden;overflow-y:auto;overscroll-behavior:auto contain;scrollbar-width:thin;scrollbar-color:#5b6780 transparent}
+.faixa figure.pe{--l:clamp(230px,20vw,360px)}
+.faixa figure.rola{touch-action:pan-x pan-y pinch-zoom}
+.faixa figure:first-child{margin-left:auto}.faixa figure:last-child{margin-right:auto}
+.faixa img{display:block;width:100%;height:auto;background:#2B3854}
+.faixa figcaption{padding:4px 0 14px;min-height:43px;font-size:18px;line-height:1.35;text-wrap:pretty}
+.faixa .pe figcaption{min-height:92px}
+.telas nav{display:flex;gap:8px;justify-content:center;padding:12px 16px 18px}
+.telas.cabe nav{visibility:hidden}
 .fala.um{visibility:visible;padding:18px 22px;width:min(430px,38vw)}
 .fala.um p{font-size:20px;line-height:1.4}
 .fala.um .miudo{font-size:16px}
@@ -67,9 +90,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   .fala h2{font-size:46px;margin-bottom:9px}
   .fala.um p{font-size:18px}
   .etq{font-size:14px;padding:12px 9px}
+  .fala .mais{font-size:17px;padding:10px 16px}.fala a{padding:10px 16px}
+  .fala .dado b{font-size:30px}
+  .telas .topo{padding:10px 10px 10px 20px}.faixa{gap:16px;padding:0 9vw}.faixa figure,.faixa figure.pe{--l:82vw}.faixa figcaption,.faixa .pe figcaption{font-size:17px;min-height:60px}
   .fim{padding:12vh 20px 60px}
   .fim .anos li{grid-template-columns:76px 1fr;gap:12px;font-size:18px}.fim .anos b{font-size:36px}
 }
+@media (max-width:360px){.fala{font-size:16px}.fala a,.fala .mais{font-size:15px;padding:10px 11px}.fala a+.mais{margin-left:6px}}
 @media (max-height:560px) and (min-width:761px){.fala{bottom:12px;font-size:15px;padding:16px 18px}.fala h2{font-size:36px}}
 .barra{position:fixed;z-index:6;left:0;top:0;width:100%;height:4px;background:var(--amarelo);transform:scaleX(0);transform-origin:0 0;pointer-events:none}
 header details{position:relative;display:none}
@@ -110,15 +137,15 @@ header details div{position:absolute;right:0;top:46px;display:grid;gap:2px;width
 
     <section class="fala"><h2>Até o transmissor errar</h2><p>Ele perdeu a calibração e continua marcando 60%. Olhe o tanque: já está em <b id="real">45%</b>.</p><p>Nenhum alarme tocou.</p></section>
 
-    <section class="fala" data-img="simu"><h2>Simu&shy;Eletrica</h2><p>Achar defeito se aprende praticando, e painel energizado não é lugar para errar. Fiz um simulador com um defeito escondido: você mede com o multímetro, descobre e corrige.</p><p class="miudo">Next.js e TypeScript. Roda no celular também.</p><a href="https://simueletrica.com.br">Abrir o simulador</a></section>
+    <section class="fala" data-img="simu"><h2>Simu&shy;Eletrica</h2><p>Achar defeito se aprende praticando, e painel energizado não é lugar para errar. Fiz um simulador com um defeito escondido: você mede com o multímetro, descobre e corrige.</p><p class="miudo">Next.js e TypeScript. Roda no celular também.</p><p class="dado"><b>Mais de 40</b> tipos de defeito para achar.</p><a href="https://simueletrica.com.br">Abrir o simulador</a><button class="mais" type="button" data-ver="simu">Ver mais telas</button></section>
 
     <section class="fala"><h2>Supervisório web</h2><p>O nível parece normal, mas a válvula foi de 50% para 43%. Coloquei as telas e os gráficos da operação no navegador, e aí dá para perceber isso de qualquer lugar.</p><p class="miudo">InduSoft, OPC UA, InfluxDB e Next.js. Só lê, nunca escreve no CLP. O gráfico desta tela é ilustrativo.</p></section>
 
-    <section class="fala" data-img="crono"><h2>Chave</h2><p>As ordens de serviço no celular de quem executa. Abro a OS, ligo o cronômetro e, quando encerro, as horas já vão para o ERP.</p><p class="miudo">Android em Kotlin, mais a versão web. Dados de demonstração.</p></section>
+    <section class="fala" data-img="crono"><h2>Chave</h2><p>As ordens de serviço no celular de quem executa. Abro a OS, ligo o cronômetro e, quando encerro, as horas já vão para o ERP.</p><p class="miudo">Android em Kotlin, mais a versão web. Dados de demonstração.</p><button class="mais" type="button" data-ver="chave">Ver mais telas</button></section>
 
-    <section class="fala" data-img="hart"><h2>HART Workbench</h2><p>Mede o erro do transmissor, orienta o ajuste e mede de novo. Calibrou, o tanque volta para 60%.</p><p class="miudo">Windows, em Rust, a partir do projeto em Python de rafaaew. Tela com transmissor de treino.</p></section>
+    <section class="fala" data-img="hart"><h2>HART Workbench</h2><p>Mede o erro do transmissor, orienta o ajuste e mede de novo. Calibrou, o tanque volta para 60%.</p><p class="dado"><b>2,89% → 0,02%</b> de erro, antes e depois, no transmissor de treino.</p><p class="miudo">Windows, em Rust, a partir do projeto em Python de rafaaew. Tela com transmissor de treino.</p><button class="mais" type="button" data-ver="hart">Ver mais telas</button></section>
 
-    <section class="fala"><h2>Bot do WhatsApp</h2><p>Chegou cana, o grupo fica sabendo. Se alguém manda “moenda”, ele responde com os dados da usina na hora. Se algo sai do normal, ele avisa sozinho.</p><p class="miudo">TypeScript, InfluxDB e Oracle. Feito em dupla com rafaaew. A conversa desta tela é ilustrativa.</p></section>
+    <section class="fala"><h2>Bot do WhatsApp</h2><p>Chegou cana, o grupo fica sabendo. Se alguém manda “moenda”, ele responde com os dados da usina na hora. Se algo sai do normal, ele avisa sozinho.</p><p class="dado"><b>Mais de 25</b> comandos, da moenda à destilaria.</p><p class="miudo">TypeScript, InfluxDB e Oracle. Feito em dupla com rafaaew. A conversa desta tela é ilustrativa.</p></section>
 
     <section class="fala"><h2>PCM</h2><p>Aqui fica a história de cada equipamento: ordens, horas e calibrações. É o sistema que atende o Chave e recebe os registros do HART.</p><p class="miudo">Next.js, Supabase e leitura do ERP em Oracle.</p></section>
 
@@ -138,8 +165,14 @@ header details div{position:absolute;right:0;top:46px;display:grid;gap:2px;width
   <section class="escreve" id="contato"><h2>Me escreve</h2><p>Mostro qualquer um desses funcionando.</p><a href="mailto:guilherme.augusto.guido@gmail.com">guilherme.augusto.guido@gmail.com</a><button class="copia" type="button">Copiar e-mail</button></section>
 </div>
 </main>
+<dialog class="telas" aria-labelledby="telas-nome">
+  <div class="topo"><h2 id="telas-nome"></h2><button class="fecha" type="button" autofocus>Fechar</button></div>
+  <div class="faixa"></div>
+  <nav aria-label="Telas"><button type="button">Anterior</button><button type="button">Próxima</button></nav>
+</dialog>
 <script>const IMG = { simu: 'img/simu.webp', crono: 'img/crono.webp', hart: 'img/hart.webp' };</script>
 <script src="three.min.js"></script>
-<script src="usina.js?v=3"></script>
+<script src="galeria.js?v=4"></script>
+<script src="usina.js?v=4"></script>
 </body>
 </html>

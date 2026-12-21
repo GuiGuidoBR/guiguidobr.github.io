@@ -361,7 +361,7 @@ function anda(sentido, agora) {
 }
 const naViagem = (sentido) => scrollY < topoDe(N + 1) - 4 || (sentido < 0 && scrollY <= topoDe(N + 1) + 4);
 addEventListener('wheel', (e) => {
-  if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+  if (e.ctrlKey || document.querySelector('dialog[open]') || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
   const agora = performance.now(), d = Math.abs(e.deltaY), s = Math.sign(e.deltaY), pausa = agora - ultRoda, antes = forcaRoda, preso = agora - partida < 800;
   ultRoda = agora; forcaRoda = d;
   if (!naViagem(s)) {
@@ -376,7 +376,7 @@ addEventListener('wheel', (e) => {
 }, { passive: false });
 addEventListener('keydown', (e) => {
   const s = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key];
-  if (!s || e.ctrlKey || e.altKey || e.metaKey || (e.key === ' ' && e.target.closest('a,button,summary')) || !naViagem(s)) return;
+  if (!s || document.querySelector('dialog[open]') || e.ctrlKey || e.altKey || e.metaKey || (e.key === ' ' && e.target.closest('a,button,summary')) || !naViagem(s)) return;
   e.preventDefault(); const agora = performance.now(); if (agora - partida > (e.repeat ? 800 : 250)) anda(s, agora);
 });
 // Aparelho lento: baixa a nitidez até a rolagem ficar lisa.

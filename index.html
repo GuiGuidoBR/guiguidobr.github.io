@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guilherme Guido, eletricista, instrumentista e programador</title>
+<meta name="description" content="Eletricista e instrumentista de usina que também faz os programas. Role a página e entre na usina.">
+<meta name="theme-color" content="#F2C48C">
+<link rel="canonical" href="https://guiguidobr.github.io/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://guiguidobr.github.io/">
+<meta property="og:title" content="Guilherme Guido"><meta property="og:description" content="Eletricista e instrumentista de usina que também faz os programas. Role a página e entre na usina.">
+<meta property="og:image" content="https://guiguidobr.github.io/img/capa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&amp;family=Sofia+Sans:wght@400;600;700&amp;display=swap">
+<style>
+/* Uma cena só, presa na tela. A rolagem é a câmera. Placas claras para o texto. */
+:root{
+  color-scheme:light;
+  --tinta:#1B1D1A; --placa:#F6F6F1; --noite:#1E2A42; --amarelo:#FFC21A; --verde:#0B6B45; --passo:135vh;
+  --titulo:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;
+  --texto:"Sofia Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--noite);color:var(--tinta);font:400 18px/1.5 var(--texto)}
+h1,h2,p,ol{margin:0;padding:0}
+h1,h2{font-family:var(--titulo);font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.005em}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
+header{position:fixed;z-index:5;top:0;right:0;display:flex;gap:2px;padding:14px 16px}
+header a{background:var(--placa);color:var(--tinta);font-weight:600;font-size:15px;line-height:20px;padding:12px 14px;text-decoration:none}
+header a:hover,header a.aqui{background:var(--amarelo)}
+.viagem{position:relative;height:calc(var(--passo)*7 + 100vh)}
+.marco{position:absolute;left:0;width:1px;height:1px}
+.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#F2C48C}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nome{position:absolute;left:0;right:0;top:11.5vh;text-align:center;font-size:min(15.4vw,46vh);white-space:nowrap;color:#B8321A;will-change:transform}
+.fala{position:absolute;z-index:2;left:4vw;bottom:9vh;width:min(400px,32vw);background:var(--placa);padding:26px 28px 28px;visibility:hidden;will-change:transform}
+.fala h2{font-size:clamp(34px,4.3vw,64px);margin-bottom:14px;text-wrap:balance}
+.fala p{text-wrap:pretty}
+.fala p+p{margin-top:10px}
+.fala .miudo{font-size:15px;color:#4E524B}
+.fala a{display:inline-block;margin-top:16px;background:var(--verde);color:#fff;font-weight:700;text-decoration:none;padding:12px 18px}
+.fala a:hover{background:#07482f}
+.fala.um{visibility:visible;padding:18px 22px;width:min(430px,38vw)}
+.fala.um p{font-size:20px;line-height:1.4}
+.fala.um .miudo{font-size:16px}
+.etq{position:absolute;z-index:2;left:0;top:0;background:var(--amarelo);color:var(--tinta);font-weight:700;font-size:16px;line-height:20px;padding:12px 13px;text-decoration:none;white-space:nowrap;visibility:hidden}
+.etq::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:26px;background:var(--amarelo)}
+.fim{background:var(--noite);color:#F1F2EC;padding:15vh 4vw 9vh}
+.fim h2{font-size:clamp(64px,11vw,170px)}
+.fim .anos{list-style:none;margin:44px 0 0;max-width:900px}
+.fim .anos li{display:grid;grid-template-columns:110px 1fr;align-items:baseline;gap:20px;padding:9px 0;font-size:21px;line-height:1.35}
+.fim .anos b{font:900 44px/1 var(--titulo);color:var(--amarelo)}
+.fim .sabe{max-width:62ch;margin-top:44px;font-size:19px;color:#C9D0DC}
+.fim .escreve{margin-top:17vh}
+.fim .escreve p{font-size:21px;margin:18px 0 22px;max-width:44ch}
+.fim .escreve a{color:var(--amarelo);font-weight:700;font-size:clamp(17px,2.6vw,34px);overflow-wrap:anywhere}
+.sem3d .viagem{height:auto}.sem3d .palco{position:static;height:auto;overflow:visible;padding:90px 16px 40px}
+.sem3d canvas,.sem3d .etq{display:none}.sem3d .nome,.sem3d .fala{position:static;visibility:visible;width:auto;max-width:640px;margin:0 auto 24px}
+.sem3d .fala img{display:block;max-width:100%;margin-top:18px}
+@media (max-width:760px){
+  header{padding:10px}header.fora{visibility:hidden}
+  .nome{top:70px;font-size:25.4vw;white-space:normal;line-height:.78}
+  .fala,.fala.um{left:0;right:0;bottom:0;width:auto;padding:20px 20px 26px}
+  .fala{font-size:17px;line-height:1.42}
+  .fala h2{font-size:46px;margin-bottom:9px}
+  .fala.um p{font-size:18px}
+  .etq{font-size:14px;padding:12px 9px}
+  .fim{padding:12vh 20px 60px}
+  .fim .anos li{grid-template-columns:76px 1fr;gap:12px;font-size:18px}.fim .anos b{font-size:36px}
+}
+@media (max-height:560px) and (min-width:761px){.fala{bottom:12px;font-size:15px;padding:16px 18px}.fala h2{font-size:36px}}
+.barra{position:fixed;z-index:6;left:0;top:0;width:100%;height:4px;background:var(--amarelo);transform:scaleX(0);transform-origin:0 0;pointer-events:none}
+header details{position:relative;display:none}
+header summary{background:var(--placa);font-weight:600;font-size:15px;line-height:20px;padding:12px 14px;cursor:pointer;list-style:none}
+header summary::-webkit-details-marker{display:none}
+header details[open] summary{background:var(--amarelo)}
+header details div{position:absolute;right:0;top:46px;display:grid;gap:2px;width:190px}
+.fim .copia{display:block;margin-top:20px;background:var(--amarelo);color:var(--tinta);border:0;font:700 17px/20px var(--texto);padding:14px 20px;cursor:pointer}
+.sem3d .barra{display:none}
+@media (max-width:760px){
+  header>a:not(.fixo){display:none}header details{display:block}
+  /* A cena ocupa a tela com a barra do navegador recolhida; a placa acompanha a barra. */
+  .palco{height:100vh;height:100lvh}
+  .fala,.fala.um{bottom:calc(100lvh - 100dvh)}
+}
+/* No toque, um arrasto anda uma parada só, por mais rápido que seja. */
+@media (pointer:coarse){
+  :root{--passo:100vh}
+  html:not(.sem3d){scroll-snap-type:y mandatory}
+  .marco,.fim{scroll-snap-align:start;scroll-snap-stop:always}
+}
+</style>
+</head>
+<body>
+<div class="barra"></div>
+<header>
+  <a href="#simueletrica">SimuEletrica</a><a href="#supervisorio">Supervisório</a><a href="#chave">Chave</a><a href="#hart">HART</a><a href="#pcm">PCM</a><details><summary>Projetos</summary><div><a href="#simueletrica">SimuEletrica</a><a href="#supervisorio">Supervisório web</a><a href="#chave">Chave</a><a href="#hart">HART Workbench</a><a href="#pcm">PCM</a></div></details><a class="fixo" href="#contato">Contato</a>
+</header>
+<main>
+<div class="viagem">
+  <i class="marco"></i><i class="marco"></i><i class="marco"></i><i class="marco" id="simueletrica"></i><i class="marco" id="supervisorio"></i><i class="marco" id="chave"></i><i class="marco" id="hart"></i><i class="marco" id="pcm"></i>
+  <div class="palco">
+    <h1 class="nome">Guilherme Guido</h1>
+    <canvas role="img" aria-label="Usina em 3D no meio de um canavial. A rolagem move a câmera entre o tanque, o painel elétrico, a sala de controle e a bancada."></canvas>
+
+    <section class="fala um"><p>Sou eletricista e instrumentista de usina. Quando falta um programa para o serviço, eu faço.</p><p class="miudo">Desça a página para entrar.</p></section>
+
+    <section class="fala"><h2>O tanque tem que ficar em 60%</h2><p>O transmissor lê o nível. Se baixar, a válvula abre. Se subir, ela fecha. Funciona sozinho o dia inteiro.</p></section>
+
+    <section class="fala"><h2>Até o transmissor errar</h2><p>Ele perdeu a calibração e continua marcando 60%. Olhe o tanque: já está em <b id="real">45%</b>.</p><p>Nenhum alarme tocou.</p></section>
+
+    <section class="fala" data-img="simu"><h2>Simu&shy;Eletrica</h2><p>Achar defeito se aprende praticando, e painel energizado não é lugar para errar. Fiz um simulador com um defeito escondido: você mede com o multímetro, descobre e corrige.</p><p class="miudo">Next.js e TypeScript. Roda no celular também.</p><a href="https://simueletrica.com.br">Abrir o simulador</a></section>
+
+    <section class="fala"><h2>Supervisório web</h2><p>O nível parece normal, mas a válvula foi de 50% para 43%. Coloquei as telas e os gráficos da operação no navegador, e aí dá para perceber isso de qualquer lugar.</p><p class="miudo">InduSoft, OPC UA, InfluxDB e Next.js. Só lê, nunca escreve no CLP. O gráfico desta tela é ilustrativo.</p></section>
+
+    <section class="fala" data-img="crono"><h2>Chave</h2><p>As ordens de serviço no celular de quem executa. Abro a OS, ligo o cronômetro e, quando encerro, as horas já vão para o ERP.</p><p class="miudo">Android em Kotlin, mais a versão web. Dados de demonstração.</p></section>
+
+    <section class="fala" data-img="hart"><h2>HART Workbench</h2><p>Mede o erro do transmissor, orienta o ajuste e mede de novo. Calibrou, o tanque volta para 60%.</p><p class="miudo">Windows, em Rust, a partir do projeto em Python de rafaaew. Tela com transmissor de treino.</p></section>
+
+    <section class="fala"><h2>PCM</h2><p>Aqui fica a história de cada equipamento: ordens, horas e calibrações. É o sistema que atende o Chave e recebe os registros do HART.</p><p class="miudo">Next.js, Supabase e leitura do ERP em Oracle.</p></section>
+
+    <a class="etq" href="#simueletrica">SimuEletrica</a><a class="etq" href="#supervisorio">Supervisório</a><a class="etq" href="#hart">Chave e HART</a>
+  </div>
+</div>
+<div class="fim">
+  <section><h2>Até aqui</h2>
+  <ol class="anos">
+    <li><b>2021</b><span>Técnico em Desenvolvimento de Sistemas, Etec</span></li>
+    <li><b>2022</b><span>Entrei na usina, como assistente de controle industrial</span></li>
+    <li><b>2023</b><span>Assistente de elétrica</span></li>
+    <li><b>2024</b><span>Eletricista e instrumentista industrial pleno</span></li>
+    <li><b>2025</b><span>Formado em Engenharia da Computação, UNIMAR</span></li>
+  </ol>
+  <p class="sabe">No campo: transmissores de pressão, HART, 4–20 mA, comandos elétricos e partida de motores. No computador: InduSoft, ladder, OPC UA, TypeScript, Python, Kotlin, Rust e SQL.</p></section>
+  <section class="escreve" id="contato"><h2>Me escreve</h2><p>Mostro qualquer um desses funcionando.</p><a href="mailto:guilherme.augusto.guido@gmail.com">guilherme.augusto.guido@gmail.com</a><button class="copia" type="button">Copiar e-mail</button></section>
+</div>
+</main>
+<script>const IMG = { simu: 'img/simu.webp', crono: 'img/crono.webp', hart: 'img/hart.webp' };</script>
+<script src="three.min.js"></script>
+<script src="usina.js"></script>
+</body>
+</html>

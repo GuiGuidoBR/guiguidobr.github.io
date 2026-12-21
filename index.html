@@ -46,6 +46,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fala a+.mais{margin-left:8px}
 .fala .mais:hover{background:#F0B000}
 .fala .dado b{font:900 34px/1 var(--titulo);color:var(--verde);white-space:nowrap}
+.fala .dado .ad{color:#C8200F}
 .telas{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--noite);color:#F1F2EC;overflow:hidden;overscroll-behavior:contain;touch-action:pan-x pinch-zoom}
 .telas[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .telas .topo{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 16px 14px 4vw}
@@ -141,9 +142,9 @@ header details div{position:absolute;right:0;top:46px;display:grid;gap:2px;width
 
     <section class="fala"><h2>Supervisório web</h2><p>O nível parece normal, mas a válvula foi de 50% para 43%. Coloquei as telas e os gráficos da operação no navegador, e aí dá para perceber isso de qualquer lugar.</p><p class="dado"><b>Mais de 70</b> telas, da moenda à destilaria.</p><p class="miudo">InduSoft, OPC UA, InfluxDB e Next.js. Só lê, nunca escreve no CLP. O gráfico desta tela é ilustrativo.</p></section>
 
-    <section class="fala" data-img="crono"><h2>Chave</h2><p>As ordens de serviço no celular de quem executa. Abro a OS, ligo o cronômetro e, quando encerro, as horas já vão para o ERP.</p><p class="dado">Apontar uma OS levava uns <b>3 minutos</b>. Agora leva <b>segundos</b>.</p><p class="miudo">Android em Kotlin, mais a versão web. Dados de demonstração.</p><button class="mais" type="button" data-ver="chave">Ver mais telas</button></section>
+    <section class="fala" data-img="crono"><h2>Chave</h2><p>As ordens de serviço no celular de quem executa. Abro a OS, ligo o cronômetro e, quando encerro, as horas já vão para o ERP.</p><p class="dado">Apontar uma OS levava uns <b class="ad">3 minutos</b>. Agora leva <b class="ad">segundos</b>.</p><p class="miudo">Android em Kotlin, mais a versão web. Dados de demonstração.</p><button class="mais" type="button" data-ver="chave">Ver mais telas</button></section>
 
-    <section class="fala" data-img="hart"><h2>HART Workbench</h2><p>Mede o erro do transmissor, orienta o ajuste e mede de novo. Calibrou, o tanque volta para 60%.</p><p class="dado"><b>29</b> transmissores de verdade conferidos e aprovados. Em um deles, o erro foi de <b>12,96%</b> para <b>0,12%</b>.</p><p class="miudo">Windows, em Rust, a partir do projeto em Python de rafaaew. As telas são do transmissor de treino.</p><button class="mais" type="button" data-ver="hart">Ver mais telas</button></section>
+    <section class="fala" data-img="hart"><h2>HART Workbench</h2><p>Mede o erro do transmissor, orienta o ajuste e mede de novo. Calibrou, o tanque volta para 60%.</p><p class="dado"><b>29</b> transmissores de verdade conferidos e aprovados. Em um deles, o erro foi de <b class="ad">12,96%</b> para <b class="ad">0,12%</b>.</p><p class="miudo">Windows, em Rust, a partir do projeto em Python de rafaaew. As telas são do transmissor de treino.</p><button class="mais" type="button" data-ver="hart">Ver mais telas</button></section>
 
     <section class="fala"><h2>Bot do WhatsApp</h2><p>Chegou cana, o grupo fica sabendo. Se alguém manda “moenda”, ele responde com os dados da usina na hora. Se algo sai do normal, ele avisa sozinho.</p><p class="dado"><b>Mais de 25</b> comandos, da moenda à destilaria.</p><p class="miudo">TypeScript, InfluxDB e Oracle. Feito em dupla com rafaaew. A conversa desta tela é ilustrativa.</p></section>
 

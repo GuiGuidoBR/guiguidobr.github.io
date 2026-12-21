@@ -351,6 +351,7 @@ const mira = { x: 0, y: 0, ax: 0, ay: 0 };
 if (matchMedia('(hover:hover) and (pointer:fine)').matches && !calmo) addEventListener('pointermove', (e) => { mira.ax = e.clientX / innerWidth * 2 - 1; mira.ay = e.clientY / innerHeight * 2 - 1; });
 // Uma parada por gesto também na roda do mouse, no touchpad e no teclado. No fim da página a rolagem é livre.
 const topoDe = (k) => viagem.offsetTop + (k > N ? viagem.offsetHeight : marcos[k].offsetTop);
+const ritmo = matchMedia('(pointer:coarse)').matches ? .5 : .75; // paradas por segundo
 let destino = 0, partida = -1e4, ultRoda = -1e4, forcaRoda = 0;
 function anda(sentido, agora) {
   const y = agora - partida < 1300 ? topoDe(destino) : scrollY;
@@ -392,7 +393,7 @@ addEventListener('resize', () => { if (palco.clientWidth !== W || palco.clientHe
 if (document.fonts) Promise.all([document.fonts.load(f(40), 'NÍVEL'), document.fonts.load('600 20px "Sofia Sans"')]).then(() => { telas(); mede(); }).catch(() => {});
 function roda(ms) {
   const dt = Math.min(.05, (ms - ant) / 1000), m = meta(); vigia(ms - ant); ant = ms;
-  const teto = Math.max(1.5, Math.abs(m - p) * 2.6) * dt; // a câmera não dispara junto com o dedo
+  const falta = Math.abs(m - p), teto = (ritmo + Math.max(0, falta - 1) * 1.5) * dt; // a câmera tem ritmo próprio, não importa a força do gesto
   p += calmo ? m - p : Math.max(-teto, Math.min(teto, (m - p) * (1 - Math.exp(-dt * 7))));
   mira.x += (mira.ax - mira.x) * dt * 3; mira.y += (mira.ay - mira.y) * dt * 3; barra.style.transform = `scaleX(${p / N})`; if (Math.abs(m - p) < .0004) p = m;
   const resta = viagem.getBoundingClientRect().bottom;

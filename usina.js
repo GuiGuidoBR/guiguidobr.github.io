@@ -93,6 +93,7 @@ const vento = { value: 0 };
   const lug = [], passoZ = fraco ? 1.5 : 1.15, passoX = fraco ? .95 : .7;
   for (let z = -62; z < 60; z += passoZ) for (let x = -62; x < 74; x += passoX) {
     if (x > -17 && x < 29 && z > -18 && z < 14) continue; // pátio
+    if (x > -27.4 && x < -14 && z > -6 && z < 20) continue; // beira da estrada, onde fica o celular do bot
     if (x > 5 && x < 25 && z > 0 && z < 27) continue; // frente do painel e da sala
     if (Math.abs(z - 34) < 1.6 || Math.abs(x - 40) < 2 || Math.abs(x + 30) < 2.6) continue; // carreadores
     lug.push([x + rnd() * .4, z + rnd() * .3, rnd()]);
@@ -217,6 +218,23 @@ plano(3.3, 1.9, luzido(sup.t), 19, 2.4, -3.84);
 }
 cano([[-6.9, 1.15, 5.7], [-6.2, 1.15, 5], [-6.2, .12, 4.4], [-2.55, .12, 3.4], [-2.55, .7, 2.6]], .035, M.verm);
 
+/* ---------- celular do bot, na beira da estrada ---------- */
+const zap = quadro(620, 1180, (x, w, h) => {
+  const t = (s, px, py, c = '#1B1D1A', q = '600 34px') => { x.fillStyle = c; x.font = q + ' "Sofia Sans",sans-serif'; x.textAlign = 'left'; x.fillText(s, px, py); };
+  const balao = (c, bx, by, bw, bh) => { x.fillStyle = c; x.beginPath(); const r = 22; x.moveTo(bx + r, by); x.arcTo(bx + bw, by, bx + bw, by + bh, r); x.arcTo(bx + bw, by + bh, bx, by + bh, r); x.arcTo(bx, by + bh, bx, by, r); x.arcTo(bx, by, bx + bw, by, r); x.fill(); };
+  x.fillStyle = '#E9E2D6'; x.fillRect(0, 0, w, h); x.fillStyle = '#0B6B45'; x.fillRect(0, 0, w, 150);
+  t('Grupo da usina', 40, 80, '#fff', '700 46px'); t('Bot, Moenda, Elétrica', 40, 122, '#CDE6DA', '400 30px');
+  balao('#fff', 28, 190, 520, 270); t('CHEGOU CANA!', 58, 256, '#1B1D1A', '700 50px'); t('O estoque estava zerado', 58, 316, undefined, '400 38px'); t('e agora há cana', 58, 364, undefined, '400 38px'); t('disponível.', 58, 412, undefined, '400 38px');
+  balao('#CFEFC2', 352, 500, 240, 92); t('moenda', 392, 560, '#1B1D1A', '400 42px');
+  balao('#fff', 28, 632, 540, 330); t('Informações Moenda', 58, 696, '#1B1D1A', '700 44px'); t('1ª turbina, caldo primário,', 58, 756, undefined, '400 38px'); t('caldo secundário e', 58, 804, undefined, '400 38px'); t('embebição.', 58, 852, undefined, '400 38px'); t('Moagem normal', 58, 922, '#0B6B45', '700 42px');
+  balao('#fff', 28, 1050, 564, 92); t('Mensagem', 62, 1108, '#7B7F78', '400 38px');
+});
+{
+  const g = new THREE.Group(); g.position.set(-23, 2.35, 6.5); g.rotation.y = .5; cena.add(g);
+  caixa(1.32, 2.46, .12, M.preto, 0, 0, 0, g); plano(1.22, 2.32, luzido(zap.t), 0, 0, .065, g);
+  caixa(.16, 1.3, .16, M.amarelo, 0, -1.75, -.06, g); caixa(.9, .14, .7, M.piso, 0, -2.3, -.06, g);
+}
+
 /* ---------- treminhão de cana no carreador ---------- */
 const farol = mat('#FFF3CF', { emissive: '#FFE9A8', emissiveIntensity: .2 }), lanterna = mat('#C23A1E', { emissive: '#FF2A10', emissiveIntensity: .1 });
 const treminhao = new THREE.Group(); treminhao.position.x = -30; cena.add(treminhao);
@@ -243,9 +261,9 @@ const hemi = new THREE.HemisphereLight('#fff', '#B87A55', .75), sol = new THREE.
 cena.add(hemi, sol, sol.target); sol.target.position.set(4, 0, -2); sol.castShadow = true;
 sol.shadow.mapSize.setScalar(fraco ? 1536 : 2560); Object.assign(sol.shadow.camera, { left: -30, right: 30, top: 26, bottom: -26, near: 5, far: 110 }); sol.shadow.bias = -.0006; sol.shadow.normalBias = .04;
 const cores = (l) => l.map((c) => new THREE.Color(c));
-const CEU = cores(['#F2C48C', '#A8D3DE', '#A8D3DE', '#8FC4D6', '#8FC4D6', '#F0B57A', '#EE9F63', '#1E2A42']);
-const SOL = cores(['#FFD9A8', '#FFF6E6', '#FFF6E6', '#FFF6E6', '#FFF6E6', '#FFD2A0', '#FFBE86', '#8EA6E0']);
-const FORCA = [.72, .7, .7, .7, .7, .72, .74, .34], AMB = [.36, .42, .42, .42, .42, .36, .34, .34];
+const CEU = cores(['#F2C48C', '#A8D3DE', '#A8D3DE', '#8FC4D6', '#8FC4D6', '#F0B57A', '#EE9F63', '#D98468', '#1E2A42']);
+const SOL = cores(['#FFD9A8', '#FFF6E6', '#FFF6E6', '#FFF6E6', '#FFF6E6', '#FFD2A0', '#FFBE86', '#FFB48C', '#8EA6E0']);
+const FORCA = [.72, .7, .7, .7, .7, .72, .74, .7, .34], AMB = [.36, .42, .42, .42, .42, .36, .34, .36, .34];
 
 /* ---------- paradas da câmera ---------- */
 // a: alvo. d: de onde se olha. t: o que precisa caber [largura no PC, altura, largura no celular]
@@ -257,6 +275,7 @@ const PAR = [
   { a: [19, 2.4, -3.8], d: [-.04, 0, 1], t: [3.9, 2.6, 3.5] },
   { a: [-9.6, 1.72, 5.7], d: [-.66, .1, .75], t: [2.4, 1.75, 1.7] },
   { a: [-7.05, 2.25, 6.25], d: [-.74, .16, .72], t: [3, 2.7, 2.7] },
+  { a: [-23.4, 2.35, 6.75], d: [.54, .06, .84], t: [4.6, 3.1, 2.3] },
   { a: [5, 2, -3], d: [-.3, .5, 1], t: [48, 26, 34] }
 ].map((s) => ({ a: V(...s.a), d: V(...s.d).normalize(), t: s.t }));
 const DESVIO = { 4: V(4, 7, 19) }; // sai da sala por cima, sem atravessar parede
@@ -294,9 +313,10 @@ function quadroEm(p, seg) {
   const longe = olho.distanceTo(alvo); cena.fog.near = 38 + longe * .8; cena.fog.far = 95 + longe * 1.3;
   sol.color.copy(SOL[i]).lerp(SOL[i + 1], t); sol.intensity = mist(FORCA[i], FORCA[i + 1], t); hemi.intensity = mist(AMB[i], AMB[i + 1], t);
   const ang = mist(-.9, 1.1, p / N); sol.position.set(4 + Math.sin(ang) * 42, 34 - Math.abs(ang) * 10, 26);
-  const noite = lim((p - 6.3) / .6); M.vidro.emissiveIntensity = noite * 1.4; luzSala.intensity = .7 + noite * 1.6;
+  const noite = lim((p - 7.3) / .6); M.vidro.emissiveIntensity = noite * 1.4; luzSala.intensity = .7 + noite * 1.6;
   farol.emissiveIntensity = .2 + noite * 2; lanterna.emissiveIntensity = .1 + noite * 1.5; estrelas.material.opacity = noite; estrelas.visible = noite > 0;
-  const tz = (seg * 6 + 40) % 136 - 58; treminhao.position.z = tz; treminhao.scale.setScalar(Math.max(.01, lim((tz + 58) / 7)));
+  const tz = (seg * 6 + 40) % 136 - 58; const chega = lim((p - 6.15) / .85), sai2 = lim((p - 7) / .9), guiado = chega > 0 && sai2 < 1; // na parada do bot, o caminhão chega com a rolagem
+  treminhao.position.z = guiado ? -44 + 35 * (1 - (1 - chega) ** 2) + 74 * sai2 * sai2 : tz; treminhao.scale.setScalar(guiado ? 1 : Math.max(.01, lim((tz + 58) / 7)));
 
   // processo: o erro cresce devagar na parada 2 e some na parada 6
   const erro = suave(lim((p - 1.5) / .45)) * (1 - suave(lim((p - 5.6) / .42)));
@@ -329,10 +349,34 @@ function quadroEm(p, seg) {
 const meta = () => lim(-viagem.getBoundingClientRect().top / marcos[N].offsetTop) * N;
 const mira = { x: 0, y: 0, ax: 0, ay: 0 };
 if (matchMedia('(hover:hover) and (pointer:fine)').matches && !calmo) addEventListener('pointermove', (e) => { mira.ax = e.clientX / innerWidth * 2 - 1; mira.ay = e.clientY / innerHeight * 2 - 1; });
-addEventListener('keydown', (e) => { // setas laterais e Page Up/Down andam uma parada
-  const d = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key]; if (!d || e.ctrlKey || e.altKey || e.metaKey) return;
-  const k = Math.round(meta()) + d; if (viagem.getBoundingClientRect().bottom < H || k < 0 || k > N) return;
-  e.preventDefault(); scrollTo({ top: viagem.offsetTop + marcos[k].offsetTop, behavior: calmo ? 'auto' : 'smooth' });
+// Uma parada por gesto também na roda do mouse, no touchpad e no teclado. No fim da página a rolagem é livre.
+const topoDe = (k) => viagem.offsetTop + (k > N ? viagem.offsetHeight : marcos[k].offsetTop);
+let destino = 0, partida = -1e4, ultRoda = -1e4, forcaRoda = 0;
+function anda(sentido, agora) {
+  const y = agora - partida < 1300 ? topoDe(destino) : scrollY;
+  let k = sentido > 0 ? 0 : N + 1;
+  if (sentido > 0) while (k < N + 1 && topoDe(k) <= y + 4) k++; else while (k > 0 && topoDe(k) >= y - 4) k--;
+  destino = k; partida = agora; scrollTo({ top: topoDe(k), behavior: calmo ? 'auto' : 'smooth' });
+}
+const naViagem = (sentido) => scrollY < topoDe(N + 1) - 4 || (sentido < 0 && scrollY <= topoDe(N + 1) + 4);
+addEventListener('wheel', (e) => {
+  if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+  const agora = performance.now(), d = Math.abs(e.deltaY), s = Math.sign(e.deltaY), pausa = agora - ultRoda, antes = forcaRoda, preso = agora - partida < 800;
+  ultRoda = agora; forcaRoda = d;
+  if (!naViagem(s)) {
+    if (preso && destino > N) return e.preventDefault(); // sobra do gesto que trouxe até o fim
+    if (s < 0 && scrollY - d < topoDe(N + 1)) { e.preventDefault(); destino = N + 1; partida = agora; scrollTo({ top: topoDe(N + 1), behavior: calmo ? 'auto' : 'smooth' }); }
+    return;
+  }
+  e.preventDefault();
+  // a inércia do touchpad só enfraquece; gesto novo vem depois de uma pausa ou com mais força
+  const roda = d === antes && (d >= 90 || e.deltaMode > 0);
+  if (!preso && (pausa > 150 || roda || d > antes * 1.25 + 2)) anda(s, agora);
+}, { passive: false });
+addEventListener('keydown', (e) => {
+  const s = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key];
+  if (!s || e.ctrlKey || e.altKey || e.metaKey || (e.key === ' ' && e.target.closest('a,button,summary')) || !naViagem(s)) return;
+  e.preventDefault(); const agora = performance.now(); if (agora - partida > (e.repeat ? 800 : 250)) anda(s, agora);
 });
 // Aparelho lento: baixa a nitidez até a rolagem ficar lisa.
 let soma = 0, conta = 0;
@@ -341,7 +385,7 @@ function vigia(ms) {
   if (soma / conta > 25 && qualidade > .5) { qualidade *= .8; nitidez(); } soma = conta = 0;
 }
 const barra = $('.barra');
-function telas() { regua.pinta(); lcd.pinta('60'); sup.pinta(); visto = {}; }
+function telas() { regua.pinta(); lcd.pinta('60'); zap.pinta(); sup.pinta(); visto = {}; }
 mede(); telas(); R.compile(cena, cam);
 let p = meta(), ant = 0;
 addEventListener('resize', () => { if (palco.clientWidth !== W || palco.clientHeight !== H) mede(); });

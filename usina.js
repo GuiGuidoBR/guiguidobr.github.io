@@ -3,6 +3,11 @@ const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelect
 const viagem = $('.viagem'), palco = $('.palco'), tela = $('canvas'), nome = $('.nome');
 const falas = $$('.fala'), etqs = $$('.etq'), menu = $$('header > a:not(.fixo)'), marcos = $$('.marco');
 const N = falas.length - 1;
+[...'Guilherme Guido'].forEach((c, k) => { // letra por letra, para a entrada
+  if (c === ' ') return nome.append(' ');
+  let w = nome.lastElementChild; if (!w || nome.lastChild.nodeType === 3) { w = document.createElement('span'); w.style.whiteSpace = 'nowrap'; w.ariaHidden = 'true'; nome.append(w); }
+  const l = document.createElement('i'); l.textContent = c; l.style.setProperty('--k', k); w.append(l);
+});
 // Um marco por parada: serve de âncora para o menu e de encaixe para o toque.
 marcos.forEach((m, i) => { m.style.top = `calc(var(--passo)*${i})`; });
 const gaveta = $('header details'), copia = $('.copia');
@@ -36,11 +41,11 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 /* ---------- materiais e peças ---------- */
 const mat = (c, o) => new THREE.MeshStandardMaterial({ color: c, roughness: .75, metalness: 0, ...o });
 const M = {
-  terra: mat('#A4502F', { roughness: 1 }), piso: mat('#CFCBC0', { roughness: 1 }),
-  aco: mat('#D5DADB', { roughness: .5, metalness: .1, side: THREE.DoubleSide }),
-  agua: mat('#2E8FB0', { roughness: .2 }), verde: mat('#0E7A4E', { roughness: .5 }), amarelo: mat('#FFC21A'), preto: mat('#22251F'),
-  azul: mat('#1F5FA8', { roughness: .4 }), verm: mat('#C23A1E'), parede: mat('#EDE8DA'), telhado: mat('#8E9A9C'), cinza: mat('#8B9291'),
-  madeira: mat('#B98A54'), vidro: mat('#5E7C88', { emissive: '#FFB84A', emissiveIntensity: 0 })
+  terra: mat('#C2511F', { roughness: 1 }), piso: mat('#E9E1CC', { roughness: 1 }),
+  aco: mat('#EEF3F4', { roughness: .5, metalness: .1, side: THREE.DoubleSide }),
+  agua: mat('#0A9BE0', { roughness: .2 }), verde: mat('#00935A', { roughness: .5 }), amarelo: mat('#FFC21A'), preto: mat('#22251F'),
+  azul: mat('#0F5BD0', { roughness: .4 }), verm: mat('#E0301A'), parede: mat('#FFE2B4'), telhado: mat('#5F7F96'), cinza: mat('#8B9291'),
+  madeira: mat('#D08F45'), vidro: mat('#5E7C88', { emissive: '#FFB84A', emissiveIntensity: 0 })
 };
 const por = (g, m, x, y, z, pai = cena) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; pai.add(o); return o; };
 const caixa = (w, h, d, m, x, y, z, pai) => por(new THREE.BoxGeometry(w, h, d), m, x, y, z, pai);
@@ -101,7 +106,7 @@ const vento = { value: 0 };
   const c = new THREE.InstancedMesh(g, m, lug.length), o = new THREE.Object3D(), cor = new THREE.Color();
   lug.forEach(([x, z, r], i) => {
     o.position.set(x, 0, z); o.rotation.y = r * 6.3; o.scale.setScalar(.8 + r * .5); o.updateMatrix(); c.setMatrixAt(i, o.matrix);
-    c.setColorAt(i, cor.setHSL(.24 + r * .05, .5, .3 + (r * 7 % 1) * .13));
+    c.setColorAt(i, cor.setHSL(.24 + r * .06, .72, .3 + (r * 7 % 1) * .14));
   });
   c.frustumCulled = false; c.receiveShadow = true; cena.add(c);
 }
@@ -257,13 +262,14 @@ const estrelas = (() => {
 })();
 
 /* ---------- luz e céu, uma cor por parada ---------- */
-const hemi = new THREE.HemisphereLight('#fff', '#B87A55', .75), sol = new THREE.DirectionalLight('#fff', 1.1);
+const hemi = new THREE.HemisphereLight('#E4F0FF', '#D98A5C', .75), sol = new THREE.DirectionalLight('#fff', 1.1);
 cena.add(hemi, sol, sol.target); sol.target.position.set(4, 0, -2); sol.castShadow = true;
 sol.shadow.mapSize.setScalar(fraco ? 1536 : 2560); Object.assign(sol.shadow.camera, { left: -30, right: 30, top: 26, bottom: -26, near: 5, far: 110 }); sol.shadow.bias = -.0006; sol.shadow.normalBias = .04;
 const cores = (l) => l.map((c) => new THREE.Color(c));
-const CEU = cores(['#F2C48C', '#A8D3DE', '#A8D3DE', '#8FC4D6', '#8FC4D6', '#F0B57A', '#EE9F63', '#D98468', '#1E2A42']);
+const CEU = cores(['#FFB23E', '#8ADCFF', '#FF8A5C', '#8ADCFF', '#8ADCFF', '#FFC35A', '#FFA24A', '#FF8152', '#33407E']);
+const ALTO = cores(['#FF6A1F', '#1597EA', '#C4170A', '#1597EA', '#1597EA', '#FF8420', '#F4561C', '#C92A3A', '#080E2A']); // alto do céu
 const SOL = cores(['#FFD9A8', '#FFF6E6', '#FFF6E6', '#FFF6E6', '#FFF6E6', '#FFD2A0', '#FFBE86', '#FFB48C', '#8EA6E0']);
-const FORCA = [.72, .7, .7, .7, .7, .72, .74, .7, .34], AMB = [.36, .42, .42, .42, .42, .36, .34, .36, .34];
+const FORCA = [.98, .92, .92, .92, .92, .96, .98, .94, .42], AMB = [.4, .44, .36, .44, .44, .4, .36, .38, .42];
 
 /* ---------- paradas da câmera ---------- */
 // a: alvo. d: de onde se olha. t: o que precisa caber [largura no PC, altura, largura no celular]
@@ -293,9 +299,17 @@ function mede() {
     const dist = Math.max(s.t[1] / (2 * tg * h), (cel ? s.t[2] : s.t[0]) / (2 * tg * cam.aspect * w));
     return { p: s.a.clone().addScaledVector(s.d, dist), a: s.a, ox: .5 - (x + w / 2), oy: .5 - (y + h / 2) };
   });
+  const [n1, n2] = nome.children;
+  if (!cel && n2) { // a chaminé sobe no espaço entre o nome e o sobrenome
+    cam.clearViewOffset(); cam.position.copy(poses[0].p); cam.lookAt(poses[0].a); cam.updateMatrixWorld();
+    const c = V(4.4, 15, -13).project(cam).x / 2 + .5 - (n1.offsetLeft + n1.offsetWidth + n2.offsetLeft) / 2 / W;
+    if (Math.abs(c) < .12) poses[0].ox = c;
+  }
 }
 const mist = (a, b, t) => a + (b - a) * t, lim = (v) => Math.min(1, Math.max(0, v)), suave = (t) => t * t * (3 - 2 * t);
-const olho = V(0, 0, 0), alvo = V(0, 0, 0), ceu = new THREE.Color(), pj = V(0, 0, 0);
+const olho = V(0, 0, 0), alvo = V(0, 0, 0), ceu = new THREE.Color(), alto = new THREE.Color(), pj = V(0, 0, 0);
+const discoSol = $('.sol'); // fica atrás do nome, por isso não é parte da cena
+const contas = falas.map((q) => [...q.querySelectorAll('[data-ate]')].map((e) => ({ e, de: +e.dataset.de, ate: +e.dataset.ate, casas: (e.dataset.ate.split('.')[1] || '').length, t0: null })));
 let visto = {};
 const muda = (k, v, fn) => { if (visto[k] !== v) { visto[k] = v; fn(v); } };
 
@@ -309,14 +323,18 @@ function quadroEm(p, seg) {
   const dist = olho.distanceTo(alvo); cam.translateX(mira.x * dist * .035); cam.translateY(-mira.y * dist * .02); cam.lookAt(alvo); // acompanha o mouse
   cam.setViewOffset(W, H, mist(A.ox, B.ox, t) * W, mist(A.oy, B.oy, t) * H, W, H);
 
-  ceu.copy(CEU[i]).lerp(CEU[i + 1], t); cena.fog.color.copy(ceu); palco.style.backgroundColor = '#' + ceu.getHexString();
+  ceu.copy(CEU[i]).lerp(CEU[i + 1], t); cena.fog.color.copy(ceu); alto.copy(ALTO[i]).lerp(ALTO[i + 1], t);
+  muda('ceu', `linear-gradient(#${alto.getHexString()} 5%,#${ceu.getHexString()} 62%)`, (v) => { palco.style.background = v; });
   const longe = olho.distanceTo(alvo); cena.fog.near = 38 + longe * .8; cena.fog.far = 95 + longe * 1.3;
   sol.color.copy(SOL[i]).lerp(SOL[i + 1], t); sol.intensity = mist(FORCA[i], FORCA[i + 1], t); hemi.intensity = mist(AMB[i], AMB[i + 1], t);
-  const ang = mist(-.9, 1.1, p / N); sol.position.set(4 + Math.sin(ang) * 42, 34 - Math.abs(ang) * 10, 26);
+  const ang = mist(-.9, 1.1, p / N); sol.position.set(4 + Math.sin(ang) * 42, 27 - Math.abs(ang) * 8, 38);
   const noite = lim((p - 7.3) / .6); M.vidro.emissiveIntensity = noite * 1.4; luzSala.intensity = .7 + noite * 1.6;
   farol.emissiveIntensity = .2 + noite * 2; lanterna.emissiveIntensity = .1 + noite * 1.5; estrelas.material.opacity = noite; estrelas.visible = noite > 0;
   const tz = (seg * 6 + 40) % 136 - 58; const chega = lim((p - 6.15) / .85), sai2 = lim((p - 7) / .9), guiado = chega > 0 && sai2 < 1; // na parada do bot, o caminhão chega com a rolagem
   treminhao.position.z = guiado ? -44 + 35 * (1 - (1 - chega) ** 2) + 74 * sai2 * sai2 : tz; treminhao.scale.setScalar(guiado ? 1 : Math.max(.01, lim((tz + 58) / 7)));
+
+  const some = lim(2 - p); discoSol.style.visibility = some ? 'visible' : 'hidden';
+  if (some) { pj.set(-9, 15, -95).project(cam); const r = 20 * H / (Math.tan(cam.fov * Math.PI / 360) * V(-9, 15, -95).distanceTo(olho)) / 200; discoSol.style.transform = `translate(${(pj.x + 1) / 2 * W}px,${(1 - pj.y) / 2 * H + (1 - some) * H * .6}px) scale(${r})`; }
 
   // processo: o erro cresce devagar na parada 2 e some na parada 6
   const erro = suave(lim((p - 1.5) / .45)) * (1 - suave(lim((p - 5.6) / .42)));
@@ -329,12 +347,18 @@ function quadroEm(p, seg) {
 
   vento.value = seg * 1.5;
   pulsos.forEach((o, k) => cabo.getPointAt((k / pulsos.length + seg * .035) % 1, o.position));
-  fumaca.forEach((o, k) => { const u = (k / fumaca.length + seg * .045) % 1; o.position.set(4.4 + u * u * 9, 19.4 + u * 8, -13 - u * 2); o.scale.setScalar(.6 + u * 2.4); o.material.opacity = (cel ? .4 : .85) * (1 - u) * lim(u * 8); });
+  fumaca.forEach((o, k) => { const u = (k / fumaca.length + seg * .045) % 1; o.position.set(4.4 + u * u * 9, 19.4 + u * 8, -13 - u * 2); o.scale.setScalar(.6 + u * 2.4); o.material.opacity = (cel ? .28 : .85) * (1 - u) * lim(u * 8); });
 
   const sai = lim(p / .55); nome.style.transform = `translateY(${-sai * sai * 90}vh)`; nome.style.visibility = sai < 1 ? 'visible' : 'hidden';
   falas.forEach((q, k) => {
     const d = p - k, m = lim((Math.abs(d) - .3) / .16), on = m < 1;
     q.style.visibility = on ? 'visible' : 'hidden';
+    contas[k].forEach((c) => { // os números correm quando a parada chega
+      if (calmo || Math.abs(d) > .34) { c.t0 = null; return; }
+      if (c.t0 === null) c.t0 = seg;
+      const u = lim((seg - c.t0) / 1.3), v = mist(c.de, c.ate, 1 - (1 - u) ** 3), s = v.toFixed(c.casas).replace('.', ',');
+      if (c.e.textContent !== s) c.e.textContent = s;
+    });
     if (on) q.style.transform = calmo ? '' : `translateY(${suave(m) * (d < 0 || cel ? 1 : -1) * (cel ? H - q.offsetTop : H)}px)`;
   });
   menu.forEach((a, k) => a.classList.toggle('aqui', Math.abs(p - k - 3) < .5));

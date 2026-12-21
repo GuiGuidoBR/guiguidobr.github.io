@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guilherme Guido, eletricista, instrumentista e programador</title>
 <meta name="description" content="Eletricista e instrumentista de usina que também faz os programas. Role a página e entre na usina.">
-<meta name="theme-color" content="#F2C48C">
+<meta name="theme-color" content="#FF6A1F">
 <link rel="canonical" href="https://guiguidobr.github.io/">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://guiguidobr.github.io/">
 <meta property="og:title" content="Guilherme Guido"><meta property="og:description" content="Eletricista e instrumentista de usina que também faz os programas. Role a página e entre na usina.">
@@ -32,21 +32,42 @@ header a{background:var(--placa);color:var(--tinta);font-weight:600;font-size:15
 header a:hover,header a.aqui{background:var(--amarelo)}
 .viagem{position:relative;height:calc(var(--passo)*8 + 100vh)}
 .marco{position:absolute;left:0;width:1px;height:1px}
-.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#F2C48C}
+.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#FF8A32}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.nome{position:absolute;left:0;right:0;top:11.5vh;text-align:center;font-size:min(15.4vw,46vh);white-space:nowrap;color:#B8321A;will-change:transform}
-.fala{position:absolute;z-index:2;left:4vw;bottom:9vh;width:min(400px,32vw);background:var(--placa);padding:26px 28px 28px;visibility:hidden;will-change:transform}
-.fala h2{font-size:clamp(34px,4.3vw,64px);margin-bottom:14px;text-wrap:balance}
+.nome{position:absolute;left:0;right:0;top:11.5vh;text-align:center;font-size:min(14.8vw,44vh);word-spacing:.09em;white-space:nowrap;color:#17140F;will-change:transform}
+.sol{position:absolute;left:-100px;top:-100px;width:200px;height:200px;border-radius:50%;background:#FFE469;visibility:hidden}
+.sem3d .sol{display:none}
+.nome i{display:inline-block;font-style:normal;animation:cai .7s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(var(--k)*45ms)}
+@keyframes cai{from{transform:translateY(-60vh)}}
+.entra{display:flex;align-items:center;gap:12px;font-weight:700}
+.entra::before{content:"";flex:none;width:26px;height:26px;background:currentColor;clip-path:polygon(36% 0,64% 0,64% 48%,100% 48%,50% 100%,0 48%,36% 48%);animation:desce 1.1s ease-in-out infinite alternate}
+@keyframes desce{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.nome i,.entra::before{animation:none}}
+.fala{position:absolute;z-index:2;left:4vw;bottom:9vh;width:min(400px,32vw);background:var(--f);color:var(--t);padding:26px 28px 28px;visibility:hidden;will-change:transform}
+.fala h2{font-size:clamp(38px,5vw,78px);margin-bottom:14px;text-wrap:balance}
 .fala p{text-wrap:pretty}
 .fala p+p{margin-top:10px}
-.fala .miudo{font-size:15px;color:#4E524B}
-.fala a{display:inline-block;margin-top:16px;background:var(--verde);color:#fff;font-weight:700;text-decoration:none;padding:12px 18px}
-.fala a:hover{background:#07482f}
-.fala .mais{margin-top:16px;background:var(--amarelo);color:var(--tinta);border:0;font:700 18px/27px var(--texto);padding:12px 18px;cursor:pointer}
-.fala a+.mais{margin-left:8px}
-.fala .mais:hover{background:#F0B000}
-.fala .dado b{font:900 34px/1 var(--titulo);color:var(--verde);white-space:nowrap}
-.fala .dado .antes{color:#C8200F}
+.fala .miudo{font-size:15px;opacity:.82}
+.fala a{display:inline-block;margin-top:16px;background:var(--b);color:var(--bt);font-weight:700;text-decoration:none;padding:12px 18px}
+.fala .mais{margin-top:16px;background:var(--b);color:var(--bt);border:0;font:700 18px/27px var(--texto);padding:12px 18px;cursor:pointer}
+.fala a+.mais{margin-left:8px;background:#fff;color:var(--tinta)}
+.fala a:hover,.fala .mais:hover{box-shadow:inset 0 0 0 3px var(--n)}
+.placar{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:12px 0 0;font-weight:600;line-height:1.2}
+.placar b{font:900 clamp(56px,5vw,76px)/.9 var(--titulo);color:var(--n);white-space:nowrap;font-variant-numeric:tabular-nums}
+.placar.ad b{font-size:52px}@media (min-width:900px){.placar.ad span{flex-basis:100%}}
+.placar.dois{display:inline-grid;grid-template-columns:auto auto;gap:4px 12px}.placar.dois+p{margin-top:14px}
+.placar i{font-style:normal}
+.placar em{width:30px;height:18px;background:currentColor;clip-path:polygon(0 36%,58% 36%,58% 0,100% 50%,58% 100%,58% 64%,0 64%)}
+.placar span{flex:1 1 110px;text-wrap:balance}
+.placar .antes{color:var(--ruim,var(--n))}
+/* Uma cor por parada: --f fundo, --t texto, --n número, --b botão */
+.fala{--f:var(--placa);--t:var(--tinta);--n:var(--verde);--b:var(--tinta);--bt:#fff}
+.fala.am{--f:var(--amarelo);--n:var(--tinta)}
+.fala.az{--f:#0A4DA8;--t:#fff;--n:var(--amarelo)}
+.fala.vm{--f:#C4170A;--t:#fff;--n:#fff}
+.fala.es{--f:#12161F;--t:#fff;--n:#35E08A;--ruim:#FF5B45;--b:var(--amarelo);--bt:var(--tinta)}
+.fala.cl{--ruim:#D01E0C}
+.fala.vd{--f:#07734A;--t:#fff;--n:var(--amarelo)}
 .telas{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--noite);color:#F1F2EC;overflow:hidden;overscroll-behavior:contain;touch-action:pan-x pinch-zoom}
 .telas[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .telas .topo{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 16px 14px 4vw}
@@ -85,14 +106,15 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sem3d .fala img{display:block;max-width:100%;margin-top:18px}
 @media (max-width:760px){
   header{padding:10px}header.fora{visibility:hidden}
-  .nome{top:70px;font-size:25.4vw;white-space:normal;line-height:.78}
+  .nome{top:70px;font-size:25.4vw;white-space:normal;line-height:.78}.sem3d .nome{font-size:23.4vw}
   .fala,.fala.um{left:0;right:0;bottom:0;width:auto;padding:20px 20px 26px}
   .fala{font-size:17px;line-height:1.42}
-  .fala h2{font-size:46px;margin-bottom:9px}
+  .fala h2{font-size:min(14.6vw,60px);margin-bottom:10px}.placar b,.placar.ad b{font-size:min(14.4vw,58px)}.fala .longo{font-size:min(12.4vw,50px)}
+  .placar.dois{display:grid;grid-template-columns:auto 1fr auto 1.4fr}
   .fala.um p{font-size:18px}
   .etq{font-size:14px;padding:12px 9px}
   .fala .mais{font-size:17px;padding:10px 16px}.fala a{padding:10px 16px}
-  .fala .dado b{font-size:30px}
+  
   .telas .topo{padding:10px 10px 10px 20px}.faixa{gap:16px;padding:0 9vw}.faixa figure,.faixa figure.pe{--l:82vw}.faixa figcaption,.faixa .pe figcaption{font-size:17px;min-height:60px}
   .fim{padding:12vh 20px 60px}
   .fim .anos li{grid-template-columns:76px 1fr;gap:12px;font-size:18px}.fim .anos b{font-size:36px}
@@ -129,26 +151,27 @@ header details div{position:absolute;right:0;top:46px;display:grid;gap:2px;width
 <div class="viagem">
   <i class="marco"></i><i class="marco"></i><i class="marco"></i><i class="marco" id="simueletrica"></i><i class="marco" id="supervisorio"></i><i class="marco" id="chave"></i><i class="marco" id="hart"></i><i class="marco" id="bot"></i><i class="marco" id="pcm"></i>
   <div class="palco">
-    <h1 class="nome">Guilherme Guido</h1>
+    <i class="sol"></i>
+    <h1 class="nome" aria-label="Guilherme Guido"></h1>
     <canvas role="img" aria-label="Usina em 3D no meio de um canavial. A rolagem move a câmera entre o tanque, o painel elétrico, a sala de controle e a bancada."></canvas>
 
-    <section class="fala um"><p>Sou eletricista e instrumentista de usina. Quando falta um programa para o serviço, eu faço.</p><p class="miudo">Desça a página para entrar.</p></section>
+    <section class="fala um am"><p>Sou eletricista e instrumentista de usina. Quando falta um programa para o serviço, eu faço.</p><p class="entra">Desça e entre na usina</p></section>
 
-    <section class="fala"><h2>O tanque tem que ficar em 60%</h2><p>O transmissor lê o nível. Se baixar, a válvula abre. Se subir, ela fecha. Funciona sozinho o dia inteiro.</p></section>
+    <section class="fala az"><h2>O tanque tem que ficar em 60%</h2><p>O transmissor lê o nível. Se baixar, a válvula abre. Se subir, ela fecha. Funciona sozinho o dia inteiro.</p></section>
 
-    <section class="fala"><h2>Até o transmissor errar</h2><p>Ele perdeu a calibração e continua marcando 60%. Olhe o tanque: já está em <b id="real">45%</b>.</p><p>Nenhum alarme tocou.</p></section>
+    <section class="fala vm"><h2 class="longo">Até o transmissor errar</h2><p>Ele perdeu a calibração e continua marcando o mesmo. Olhe o tanque.</p><p class="placar dois"><b>60%</b><span>no visor</span><b id="real">45%</b><span>de verdade</span></p><p>Nenhum alarme tocou.</p></section>
 
-    <section class="fala" data-img="simu"><h2>Simu&shy;Eletrica</h2><p>Achar defeito se aprende praticando, e painel energizado não é lugar para errar. Fiz um simulador com um defeito escondido: você mede com o multímetro, descobre e corrige.</p><p class="dado"><b>Mais de 40</b> tipos de defeito para achar.</p><p class="miudo">Next.js e TypeScript. Roda no celular também.</p><a href="https://simueletrica.com.br">Abrir o simulador</a><button class="mais" type="button" data-ver="simu">Ver mais telas</button></section>
+    <section class="fala am" data-img="simu"><h2>Simu&shy;Eletrica</h2><p>Achar defeito se aprende praticando, e painel energizado não é lugar para errar. Fiz um simulador com um defeito escondido: você mede com o multímetro, descobre e corrige.</p><p class="placar"><b><i data-de="0" data-ate="40">40</i>+</b><span>tipos de defeito para achar</span></p><p class="miudo">Next.js e TypeScript. Roda no celular também.</p><a href="https://simueletrica.com.br">Abrir o simulador</a><button class="mais" type="button" data-ver="simu">Ver mais telas</button></section>
 
-    <section class="fala"><h2>Supervisório web</h2><p>O nível parece normal, mas a válvula foi de 50% para 43%. Coloquei as telas e os gráficos da operação no navegador, e aí dá para perceber isso de qualquer lugar.</p><p class="dado"><b>Mais de 70</b> telas, da moenda à destilaria.</p><p class="miudo">InduSoft, OPC UA, InfluxDB e Next.js. Só lê, nunca escreve no CLP. O gráfico desta tela é ilustrativo.</p></section>
+    <section class="fala az"><h2 class="longo">Supervisório web</h2><p>O nível parece normal, mas a válvula foi de 50% para 43%. Coloquei as telas e os gráficos da operação no navegador, e aí dá para perceber isso de qualquer lugar.</p><p class="placar"><b><i data-de="0" data-ate="70">70</i>+</b><span>telas, da moenda à destilaria</span></p><p class="miudo">InduSoft, OPC UA, InfluxDB e Next.js. Só lê, nunca escreve no CLP. O gráfico desta tela é ilustrativo.</p></section>
 
-    <section class="fala" data-img="crono"><h2>Chave</h2><p>As ordens de serviço no celular de quem executa. Abro a OS, ligo o cronômetro e, quando encerro, as horas já vão para o ERP.</p><p class="dado">Apontar uma OS levava uns <b class="antes">3 minutos</b>. Agora leva <b>segundos</b>.</p><p class="miudo">Android em Kotlin, mais a versão web. Dados de demonstração.</p><button class="mais" type="button" data-ver="chave">Ver mais telas</button></section>
+    <section class="fala es" data-img="crono"><h2>Chave</h2><p>As ordens de serviço no celular de quem executa. Abro a OS, ligo o cronômetro e, quando encerro, as horas já vão para o ERP.</p><p class="placar ad"><b class="antes">3 min</b><em role="img" aria-label="para"></em><b>segundos</b><span>é o tempo de apontar uma OS, antes e agora</span></p><p class="miudo">Android em Kotlin, mais a versão web. Dados de demonstração.</p><button class="mais" type="button" data-ver="chave">Ver mais telas</button></section>
 
-    <section class="fala" data-img="hart"><h2>HART Workbench</h2><p>Mede o erro do transmissor, orienta o ajuste e mede de novo. Calibrou, o tanque volta para 60%.</p><p class="dado"><b>29</b> transmissores de verdade conferidos e aprovados. Em um deles, o erro foi de <b class="antes">12,96%</b> para <b>0,12%</b>.</p><p class="miudo">Windows, em Rust, a partir do projeto em Python de rafaaew. As telas são do transmissor de treino.</p><button class="mais" type="button" data-ver="hart">Ver mais telas</button></section>
+    <section class="fala cl" data-img="hart"><h2>HART Workbench</h2><p>Mede o erro do transmissor, orienta o ajuste e mede de novo. Calibrou, o tanque volta para 60%.</p><p class="placar ad"><b class="antes">12,96%</b><em role="img" aria-label="para"></em><b><i data-de="12.96" data-ate="0.12">0,12</i>%</b><span>de erro em um dos 29 transmissores de verdade já aprovados</span></p><p class="miudo">Windows, em Rust, a partir do projeto em Python de rafaaew. As telas são do transmissor de treino.</p><button class="mais" type="button" data-ver="hart">Ver mais telas</button></section>
 
-    <section class="fala"><h2>Bot do WhatsApp</h2><p>Chegou cana, o grupo fica sabendo. Se alguém manda “moenda”, ele responde com os dados da usina na hora. Se algo sai do normal, ele avisa sozinho.</p><p class="dado"><b>Mais de 25</b> comandos, da moenda à destilaria.</p><p class="miudo">TypeScript, InfluxDB e Oracle. Feito em dupla com rafaaew. A conversa desta tela é ilustrativa.</p></section>
+    <section class="fala vd"><h2>Bot do WhatsApp</h2><p>Chegou cana, o grupo fica sabendo. Se alguém manda “moenda”, ele responde com os dados da usina na hora. Se algo sai do normal, ele avisa sozinho.</p><p class="placar"><b><i data-de="0" data-ate="25">25</i>+</b><span>comandos: moenda, caldeira, energia...</span></p><p class="miudo">TypeScript, InfluxDB e Oracle. Feito em dupla com rafaaew. A conversa desta tela é ilustrativa.</p></section>
 
-    <section class="fala"><h2>PCM</h2><p>Aqui fica a história de cada equipamento: ordens, horas e calibrações. É o sistema que atende o Chave e recebe os registros do HART.</p><p class="dado"><b>Desde 2023</b> em desenvolvimento.</p><p class="miudo">Next.js, Supabase e leitura do ERP em Oracle.</p></section>
+    <section class="fala am"><h2>PCM</h2><p>Aqui fica a história de cada equipamento: ordens, horas e calibrações. É o sistema que atende o Chave e recebe os registros do HART.</p><p class="placar"><b><i data-de="2000" data-ate="2023">2023</i></b><span>foi quando comecei</span></p><p class="miudo">Next.js, Supabase e leitura do ERP em Oracle.</p></section>
 
     <a class="etq" href="#simueletrica">SimuEletrica</a><a class="etq" href="#supervisorio">Supervisório</a><a class="etq" href="#hart">Chave e HART</a>
   </div>
@@ -173,7 +196,7 @@ header details div{position:absolute;right:0;top:46px;display:grid;gap:2px;width
 </dialog>
 <script>const IMG = { simu: 'img/simu.webp', crono: 'img/crono.webp', hart: 'img/hart.webp' };</script>
 <script src="three.min.js"></script>
-<script src="galeria.js?v=4"></script>
-<script src="usina.js?v=4"></script>
+<script src="galeria.js?v=5"></script>
+<script src="usina.js?v=5"></script>
 </body>
 </html>

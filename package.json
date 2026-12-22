@@ -1,0 +1,10 @@
+{
+  "name": "portfolio-usina",
+  "private": true,
+  "scripts": {
+    "abrir": "node testes/servidor.cjs 4173",
+    "teste": "node testes/canos.cjs && node testes/reserva.cjs && node testes/galeria.cjs && node testes/rolagem.cjs",
+    "fotos": "node testes/fotos.cjs"
+  },
+  "devDependencies": { "playwright-core": "^1.65.0" }
+}

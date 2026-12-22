@@ -33,9 +33,9 @@ try { R = new THREE.WebGLRenderer({ canvas: tela, antialias: true, alpha: true }
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fraco = Math.min(screen.width, screen.height) < 600;
 R.outputEncoding = THREE.sRGBEncoding;
-R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.shadowMap.enabled = true; R.shadowMap.autoUpdate = false; let nQuadro = 0; R.shadowMap.type = THREE.PCFSoftShadowMap;
 const cena = new THREE.Scene(); cena.fog = new THREE.Fog('#fff', 45, 130);
-const cam = new THREE.PerspectiveCamera(34, 1, .1, 260);
+const cam = new THREE.PerspectiveCamera(34, 1, .3, 700);
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 /* ---------- materiais e peças ---------- */
@@ -73,8 +73,7 @@ const plano = (w, h, m, x, y, z, pai) => { const o = por(new THREE.PlaneGeometry
 const f = (n) => `900 ${n}px "Sofia Sans Extra Condensed","Arial Narrow",sans-serif`;
 
 /* ---------- terreno e canavial ---------- */
-const chao = por(new THREE.PlaneGeometry(400, 400), M.terra, 0, 0, 0); chao.rotation.x = -Math.PI / 2; chao.castShadow = false;
-caixa(42, .1, 27, M.piso, 6, 0, -2.5);
+const chao = por(new THREE.PlaneGeometry(1400, 1400), M.terra, 0, 0, 0); chao.rotation.x = -Math.PI / 2; chao.castShadow = false;
 const vento = { value: 0 };
 {
   const p = [], n = [], ix = [];
@@ -97,10 +96,11 @@ const vento = { value: 0 };
   let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const lug = [], passoZ = fraco ? 1.5 : 1.15, passoX = fraco ? .95 : .7;
   for (let z = -62; z < 60; z += passoZ) for (let x = -62; x < 74; x += passoX) {
-    if (x > -17 && x < 29 && z > -18 && z < 14) continue; // pátio
+    if (x > -28 && x < 43 && z > -36 && z < -4) continue; // pátio da indústria
+    if (x > -21.5 && x < 40 && z > -5 && z < 12) continue; // pátio da frente
     if (x > -27.4 && x < -14 && z > -6 && z < 20) continue; // beira da estrada, onde fica o celular do bot
     if (x > 5 && x < 25 && z > 0 && z < 27) continue; // frente do painel e da sala
-    if (Math.abs(z - 34) < 1.6 || Math.abs(x - 40) < 2 || Math.abs(x + 30) < 2.6) continue; // carreadores
+    if (Math.abs(z - 34) < 1.6 || Math.abs(x - 46) < 2 || Math.abs(x + 30) < 2.6) continue; // carreadores
     lug.push([x + rnd() * .4, z + rnd() * .3, rnd()]);
   }
   const c = new THREE.InstancedMesh(g, m, lug.length), o = new THREE.Object3D(), cor = new THREE.Color();
@@ -111,19 +111,8 @@ const vento = { value: 0 };
   c.frustumCulled = false; c.receiveShadow = true; cena.add(c);
 }
 
-/* ---------- usina ao fundo ---------- */
-caixa(17, 7, 8, M.parede, -7, 3.5, -12);
-for (let i = 0; i < 4; i++) { // telhado dente de serra
-  const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(4.25, 0); s.lineTo(0, 2.1); s.closePath();
-  por(new THREE.ExtrudeGeometry(s, { depth: 8.4, bevelEnabled: false }), M.telhado, -15.5 + i * 4.25, 7, -16.2);
-}
-for (let i = 0; i < 6; i++) caixa(1.7, 1.5, .1, M.vidro, -14 + i * 2.8, 4.6, -7.98);
-caixa(3.2, 3.4, .12, M.verde, -12.4, 1.7, -7.97);
-cil(1.15, 19, M.parede, 4.4, 9.5, -13, cena, .8); cil(.88, 1.5, M.verm, 4.4, 16.6, -13, cena, .84); cil(.83, .3, M.preto, 4.4, 19, -13);
-[[10.5, 2.7, 6], [16.6, 2.7, 6]].forEach(([x, r, h]) => { cil(r, h, M.aco, x, h / 2, -12.4); por(new THREE.ConeGeometry(r + .1, .9, 32), M.telhado, x, h + .45, -12.4); });
-{ const e = caixa(13, .9, 1.3, M.amarelo, -20.5, 5.2, -12); e.rotation.z = .42; caixa(.3, 4.2, .9, M.cinza, -21.5, 2.1, -12); caixa(.3, 2.4, .9, M.cinza, -25, 1.2, -12); }
-cano([[1.5, 4, -9], [8, 4, -9], [8, 4, -12.4]], .2, M.cinza);
-const fumaca = Array.from({ length: 11 }, () => { const o = por(new THREE.IcosahedronGeometry(1, 2), mat('#fff', { transparent: true, roughness: 1 }), 0, 0, 0); o.castShadow = o.receiveShadow = false; return o; });
+/* ---------- usina ao fundo: industria.js ---------- */
+const { junta, move: moveIndustria } = window.industria({ cena, mat, M, fraco });
 
 /* ---------- tanque em corte ---------- */
 const TR = 2.2, TH = 6, base = .35;
@@ -142,10 +131,6 @@ const regua = quadro(128, 1024, (x, w, h) => {
 plano(.75, TH, new THREE.MeshStandardMaterial({ map: regua.t, roughness: .8 }), -2.24, base + TH / 2, 1.42);
 const agua = cil(TR - .06, 1, M.agua, 0, 0, 0, cena, TR - .06, 64);
 const espuma = por(new THREE.TorusGeometry(TR - .08, .035, 8, 64), mat('#CDEAF1'), 0, 0, 0); espuma.rotation.x = Math.PI / 2;
-// Água em tubo verde, como manda a NBR 6493.
-cano([[-16, 1.2, -1], [-4, 1.2, -1], [-4, 7.6, -1], [0, 7.6, -1], [0, 6.4, -1]], .2, M.verde);
-cano([[1.8, .75, 0], [5, .75, 0], [5, .75, -8]], .2, M.verde);
-for (const x of [-10, -7.4]) caixa(.16, 1.1, .5, M.cinza, x, .55, -1);
 const jato = cil(.13, 1, M.agua, 0, 0, -1);
 // válvula
 [1, -1].forEach((l) => { const c = por(new THREE.ConeGeometry(.42, .55, 24), M.azul, -6 + l * .26, 1.2, -1); c.rotation.z = l * Math.PI / 2; });
@@ -254,6 +239,7 @@ const treminhao = new THREE.Group(); treminhao.position.x = -30; cena.add(tremin
     for (let k = 0; k < 26; k++) { const c = cil(.09, 5.4 + (k % 4) * .4, carga, Math.sin(k * 7) * .95, 3.55 + (k % 5) * .1, z + Math.sin(k * 3) * .4, treminhao, .09, 6); c.rotation.set(Math.PI / 2 + Math.sin(k) * .06, 0, Math.sin(k * 5) * .12); }
   });
   [7.4, 4.4, 3.2, .2, -2.8, -4, -7].forEach(roda);
+  junta(treminhao, treminhao, [farol, lanterna]);
 }
 const estrelas = (() => {
   const v = []; for (let k = 0; k < 420; k++) { const a = k * 2.39996, y = .04 + (k % 97) / 97 * .75, r = Math.sqrt(1 - y * y); v.push(Math.cos(a) * r * 190, y * 190, Math.sin(a) * r * 190); }
@@ -264,12 +250,12 @@ const estrelas = (() => {
 /* ---------- luz e céu, uma cor por parada ---------- */
 const hemi = new THREE.HemisphereLight('#E4F0FF', '#D98A5C', .75), sol = new THREE.DirectionalLight('#fff', 1.1);
 cena.add(hemi, sol, sol.target); sol.target.position.set(4, 0, -2); sol.castShadow = true;
-sol.shadow.mapSize.setScalar(fraco ? 1536 : 2560); Object.assign(sol.shadow.camera, { left: -30, right: 30, top: 26, bottom: -26, near: 5, far: 110 }); sol.shadow.bias = -.0006; sol.shadow.normalBias = .04;
+sol.shadow.mapSize.setScalar(fraco ? 1536 : 3072); sol.shadow.bias = -.0006; sol.shadow.normalBias = .04;
 const cores = (l) => l.map((c) => new THREE.Color(c));
-const CEU = cores(['#FFB23E', '#8ADCFF', '#FF8A5C', '#8ADCFF', '#8ADCFF', '#FFC35A', '#FFA24A', '#FF8152', '#33407E']);
+const CEU = cores(['#FFB23E', '#8ADCFF', '#FF8A5C', '#8ADCFF', '#8ADCFF', '#FFC35A', '#FFA24A', '#FF8152', '#4B4590']);
 const ALTO = cores(['#FF6A1F', '#1597EA', '#C4170A', '#1597EA', '#1597EA', '#FF8420', '#F4561C', '#C92A3A', '#080E2A']); // alto do céu
-const SOL = cores(['#FFD9A8', '#FFF6E6', '#FFF6E6', '#FFF6E6', '#FFF6E6', '#FFD2A0', '#FFBE86', '#FFB48C', '#8EA6E0']);
-const FORCA = [.98, .92, .92, .92, .92, .96, .98, .94, .42], AMB = [.4, .44, .36, .44, .44, .4, .36, .38, .42];
+const SOL = cores(['#FFD9A8', '#FFF6E6', '#FFF6E6', '#FFF6E6', '#FFF6E6', '#FFD2A0', '#FFBE86', '#FFB48C', '#7F9BEA']);
+const FORCA = [.98, .92, .92, .92, .92, .96, .98, .94, .3], AMB = [.4, .44, .36, .44, .44, .4, .36, .38, .36];
 
 /* ---------- paradas da câmera ---------- */
 // a: alvo. d: de onde se olha. t: o que precisa caber [largura no PC, altura, largura no celular]
@@ -282,7 +268,7 @@ const PAR = [
   { a: [-9.6, 1.72, 5.7], d: [-.66, .1, .75], t: [2.4, 1.75, 1.7] },
   { a: [-7.05, 2.25, 6.25], d: [-.74, .16, .72], t: [3, 2.7, 2.7] },
   { a: [-23.4, 2.35, 6.75], d: [.54, .06, .84], t: [4.6, 3.1, 2.3] },
-  { a: [5, 2, -3], d: [-.3, .5, 1], t: [48, 26, 34] }
+  { a: [8, 2, -9], d: [-.24, .33, 1], t: [60, 28, 40] }
 ].map((s) => ({ a: V(...s.a), d: V(...s.d).normalize(), t: s.t }));
 const DESVIO = { 4: V(4, 7, 19) }; // sai da sala por cima, sem atravessar parede
 let W, H, cel, poses, qualidade = 1;
@@ -299,6 +285,7 @@ function mede() {
     const dist = Math.max(s.t[1] / (2 * tg * h), (cel ? s.t[2] : s.t[0]) / (2 * tg * cam.aspect * w));
     return { p: s.a.clone().addScaledVector(s.d, dist), a: s.a, ox: .5 - (x + w / 2), oy: .5 - (y + h / 2) };
   });
+  if (cel) poses[0].ox -= .035; // a chaminé fica ao lado do sobrenome
   const [n1, n2] = nome.children;
   if (!cel && n2) { // a chaminé sobe no espaço entre o nome e o sobrenome
     cam.clearViewOffset(); cam.position.copy(poses[0].p); cam.lookAt(poses[0].a); cam.updateMatrixWorld();
@@ -324,11 +311,15 @@ function quadroEm(p, seg) {
   cam.setViewOffset(W, H, mist(A.ox, B.ox, t) * W, mist(A.oy, B.oy, t) * H, W, H);
 
   ceu.copy(CEU[i]).lerp(CEU[i + 1], t); cena.fog.color.copy(ceu); alto.copy(ALTO[i]).lerp(ALTO[i + 1], t);
-  muda('ceu', `linear-gradient(#${alto.getHexString()} 5%,#${ceu.getHexString()} 62%)`, (v) => { palco.style.background = v; });
+  cam.updateMatrixWorld(); pj.copy(alvo).sub(olho).setY(0).setLength(650).add(olho).setY(0).project(cam); const hz = Math.round(Math.min(62, (1 - pj.y) * 50)); // o céu termina onde a terra começa
+  muda('ceu', `linear-gradient(#${alto.getHexString()} ${Math.min(5, hz - 45)}%,#${ceu.getHexString()} ${hz}%)`, (v) => { palco.style.background = v; });
   const longe = olho.distanceTo(alvo); cena.fog.near = 38 + longe * .8; cena.fog.far = 95 + longe * 1.3;
   sol.color.copy(SOL[i]).lerp(SOL[i + 1], t); sol.intensity = mist(FORCA[i], FORCA[i + 1], t); hemi.intensity = mist(AMB[i], AMB[i + 1], t);
-  const ang = mist(-.9, 1.1, p / N); sol.position.set(4 + Math.sin(ang) * 42, 27 - Math.abs(ang) * 8, 38);
-  const noite = lim((p - 7.3) / .6); M.vidro.emissiveIntensity = noite * 1.4; luzSala.intensity = .7 + noite * 1.6;
+  const ang = mist(-.9, 1.1, p / N); // a sombra cobre só o que a câmera vê: nítida de perto, a usina toda de longe
+  const vao = Math.min(46, Math.max(17, longe * .72)), cs = sol.shadow.camera, longeT = lim((longe - 14) / 40);
+  sol.target.position.set(mist(alvo.x, 7, longeT), 0, mist(alvo.z - 7, -10, longeT)); sol.position.set(Math.sin(ang) * 58, 37 - Math.abs(ang) * 11, 52).add(sol.target.position);
+  cs.left = -vao; cs.right = vao; cs.top = vao * .8; cs.bottom = -vao * .8; cs.near = 5; cs.far = 170; cs.updateProjectionMatrix();
+  const noite = lim((p - 7.3) / .6); luzSala.intensity = .7 + noite * 1.6;
   farol.emissiveIntensity = .2 + noite * 2; lanterna.emissiveIntensity = .1 + noite * 1.5; estrelas.material.opacity = noite; estrelas.visible = noite > 0;
   const tz = (seg * 6 + 40) % 136 - 58; const chega = lim((p - 6.15) / .85), sai2 = lim((p - 7) / .9), guiado = chega > 0 && sai2 < 1; // na parada do bot, o caminhão chega com a rolagem
   treminhao.position.z = guiado ? -44 + 35 * (1 - (1 - chega) ** 2) + 74 * sai2 * sai2 : tz; treminhao.scale.setScalar(guiado ? 1 : Math.max(.01, lim((tz + 58) / 7)));
@@ -347,7 +338,7 @@ function quadroEm(p, seg) {
 
   vento.value = seg * 1.5;
   pulsos.forEach((o, k) => cabo.getPointAt((k / pulsos.length + seg * .035) % 1, o.position));
-  fumaca.forEach((o, k) => { const u = (k / fumaca.length + seg * .045) % 1; o.position.set(4.4 + u * u * 9, 19.4 + u * 8, -13 - u * 2); o.scale.setScalar(.6 + u * 2.4); o.material.opacity = (cel ? .28 : .85) * (1 - u) * lim(u * 8); });
+  moveIndustria(seg, noite, cel);
 
   const sai = lim(p / .55); nome.style.transform = `translateY(${-sai * sai * 90}vh)`; nome.style.visibility = sai < 1 ? 'visible' : 'hidden';
   falas.forEach((q, k) => {
@@ -363,11 +354,15 @@ function quadroEm(p, seg) {
   });
   menu.forEach((a, k) => a.classList.toggle('aqui', Math.abs(p - k - 3) < .5));
   const fim = p > N - .22;
+  let sobe = null;
   [[9.2, 3.3, 1], [19, 4.8, -2], [-8.4, 2.2, 6.6]].forEach((q, k) => {
     const e = etqs[k]; e.style.visibility = fim ? 'visible' : 'hidden'; if (!fim) return;
-    pj.set(...q).project(cam); const w = e.offsetWidth;
-    e.style.transform = `translate(${Math.min(W - w - 6, Math.max(6, (pj.x + 1) / 2 * W - w / 2))}px,${(1 - pj.y) / 2 * H - 70}px)`;
+    pj.set(...q).project(cam); const w = e.offsetWidth, h = e.offsetHeight, ex = Math.min(W - w - 6, Math.max(6, (pj.x + 1) / 2 * W - w / 2)), chao = (1 - pj.y) / 2 * H - 70;
+    const ey = sobe && ex < sobe.x + sobe.w && ex + w > sobe.x && chao + h > sobe.y - 4 && chao < sobe.y + h ? sobe.y - h - 6 : chao; sobe = { x: ex, y: ey, w }; e.style.setProperty('--sobe', chao - ey + 'px'); // um nome não cobre o outro
+    e.style.transform = `translate(${ex}px,${ey}px)`;
   });
+  if (window.usina && window.usina.olhar) { const [o, a] = window.usina.olhar; cam.clearViewOffset(); cam.position.set(...o); cam.lookAt(...a); } // só no modo de conferência
+  R.shadowMap.needsUpdate = !fraco || calmo || nQuadro++ % 3 === 0; // no celular a sombra é refeita a cada três quadros
   R.render(cena, cam);
 }
 const meta = () => lim(-viagem.getBoundingClientRect().top / marcos[N].offsetTop) * N;
@@ -412,6 +407,7 @@ function vigia(ms) {
 const barra = $('.barra');
 function telas() { regua.pinta(); lcd.pinta('60'); zap.pinta(); sup.pinta(); visto = {}; }
 mede(); telas(); R.compile(cena, cam);
+if (window.usina) window.usina.info = () => R.info.render;
 let p = meta(), ant = 0;
 addEventListener('resize', () => { if (palco.clientWidth !== W || palco.clientHeight !== H) mede(); });
 if (document.fonts) Promise.all([document.fonts.load(f(40), 'NÍVEL'), document.fonts.load('600 20px "Sofia Sans"')]).then(() => { telas(); mede(); }).catch(() => {});
